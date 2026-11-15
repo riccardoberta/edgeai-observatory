@@ -190,11 +190,24 @@ candidates:
     status: watching
 
     first_seen: 2026-09-02
-    last_seen: 2026-10-01
+    last_seen: 2026-11-15
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Weekly/2026-11-15_weekly_digest.md
+        papers:
+          - "LazyWeights: Decode-on-Demand Edge LLMs"
+        note: >
+          Partial evidence only (Sanyal, Datta, Chinchali;
+          arXiv:2611.17108; abstract level). Measured per-token latency
+          and energy on a 4 GB Jetson Nano and an 8 GB Jetson Orin Nano
+          Super, with the claim that capacity binds on the former and
+          bandwidth on the latter. A method paper (entropy-coded weights
+          decoded in the memory path), not a hardware characterization
+          study, so the review bar is still unmet; status stays
+          "watching".
+
       - source: 03_Digests/Monthly/2026-09_monthly_report.md
         note: >
           Monthly synthesis (2026-10-01), context rather than a new
@@ -675,11 +688,25 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-10-01
-    last_seen: 2026-10-18
+    last_seen: 2026-11-15
 
     possible_existing_concept: On-device_Learning
 
     evidence:
+      - source: 03_Digests/Weekly/2026-11-15_weekly_digest.md
+        papers:
+          - "Sub-100KB On-Device CNN Training via Dynamic Sparse Updates and Hardware--Software Co-Design"
+        note: >
+          First fabricated-silicon point for the sub-regime (Li, Chang;
+          AICAS 2026; arXiv:2611.15236; abstract level only). Random-
+          channel dynamic sparse updates plus activation pruning cut
+          activation storage to 3.4%, enabling CNN training within a
+          95 KB on-chip SRAM budget on a TSMC 28nm FP8 accelerator
+          (31.13 TOPS/W, 257-272 mW). ASIC tier and FP8, not integer-only
+          or MCU, so it supports the "explicit SRAM budget" side of the
+          sub-regime. Datasets and accuracy not in the abstract; status
+          unchanged.
+
       - source: 03_Digests/Weekly/2026-10-18_weekly_digest.md
         papers:
           - "LocalTrain: Integer-Only Local Learning for Energy-Efficient CNN Training on Edge FPGAs"
