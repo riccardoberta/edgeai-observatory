@@ -48,11 +48,27 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-09-02
-    last_seen: 2026-10-18
+    last_seen: 2026-11-22
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Weekly/2026-11-22_weekly_digest.md
+        papers:
+          - "ReCIM-HD: A 40 nm On-Device Learning Accelerator with Hyperdimensional Computing via Importance-Based Hybrid Digital-ReRAM CIM"
+        note: >
+          Further fabricated anchor from a group unrelated to the existing
+          ones (Fan, ..., Meng-Fan Chang, Carlos H. Diaz, Cauwenberghs,
+          Rosing, Kang; ESSERC'26; arXiv:2611.23973; abstract level only):
+          40nm ReRAM analog CIM for HDC class-hypervector storage and
+          similarity search, with an importance-based hybrid digital/analog
+          flow that keeps an accuracy-critical subset digital; 44.17 TOPS/W
+          hybrid, 75.8 TOPS/W ReRAM-CIM mode; non-volatility enables idle
+          power-gating without data loss. A FeFET analog-CAM tree design
+          (ACTIVAR, arXiv:2611.26567) was seen the same week but is not
+          stated to be fabricated, so it is not recorded as evidence.
+          Status unchanged.
+
       - source: 03_Digests/Weekly/2026-10-18_weekly_digest.md
         papers:
           - "ABNAT: Attention-Based Noise-Aware Training for Robust Transformers on Analog Compute-in-Memory Systems"
@@ -688,11 +704,31 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-10-01
-    last_seen: 2026-11-15
+    last_seen: 2026-11-22
 
     possible_existing_concept: On-device_Learning
 
     evidence:
+      - source: 03_Digests/Weekly/2026-11-22_weekly_digest.md
+        papers:
+          - "Hypnos: A Dual-Phase End-to-End Platform for Scalable Continual Learning at the Edge"
+          - "ReCIM-HD: A 40 nm On-Device Learning Accelerator with Hyperdimensional Computing via Importance-Based Hybrid Digital-ReRAM CIM"
+        note: >
+          Two further independent groups (abstract level only). Hypnos
+          (Guedes, Apolinario Lainez, Frenkel; arXiv:2611.24637; open
+          source) runs gradient-free prototype updates on a RISC-V MCU SoC
+          and defers rehearsal-based gradient consolidation to a smart
+          charger; ZCU104 FPGA plus 28nm synthesis; 78.6-81.6% on CORe50
+          NICv2-391 with 22x less learning compute than quantized latent
+          replay. ReCIM-HD (Fan et al., UCSD/TSMC; ESSERC'26;
+          arXiv:2611.23973) is fabricated 40nm silicon doing gradient-free
+          HDC learning with ReRAM CIM (44.17-75.8 TOPS/W; no task accuracy
+          in the abstract). With the 2026-11-15 acoustic prototype-update
+          study, three groups in two weeks rely on gradient-free on-device
+          adaptation; suggests the On-device_Learning extension should
+          cover gradient-free / deferred-gradient adaptation explicitly.
+          Status unchanged.
+
       - source: 03_Digests/Weekly/2026-11-15_weekly_digest.md
         papers:
           - "Sub-100KB On-Device CNN Training via Dynamic Sparse Updates and Hardware--Software Co-Design"

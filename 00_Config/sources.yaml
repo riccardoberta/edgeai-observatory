@@ -19,7 +19,7 @@ digital_libraries:
     access: open
     status: active
     notes: "Primary source for preprints; check daily/weekly listings on relevant categories. Note (2026-10-05): the export.arxiv.org API returns HTTP 403 from the sandbox shell and web_fetch of arxiv.org/search returns an empty page; the arXiv advanced-search page driven through Claude in Chrome (date-range + abstract-field terms, 200 results/page) works well and is the practical unattended-safe query path when Chrome is connected. Category listing pages (arxiv.org/list/<cat>/new and /recent) do work via web_fetch and are the fallback when Chrome is not available."
-    last_checked: 2026-11-15
+    last_checked: 2026-11-22
 
   - name: IEEE Xplore
     url: https://ieeexplore.ieee.org
@@ -93,7 +93,7 @@ digital_libraries:
       solves the "must be interactive" limitation above for topic-based
       coverage; extend the query list as the taxonomy grows.
     status: active
-    last_checked: 2026-10-05
+    last_checked: 2026-11-22
 
 conferences:
   # Checking method (added 2026-09-03): entries below previously had no actual
