@@ -489,11 +489,25 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-09-27
-    last_seen: 2026-11-08
+    last_seen: 2026-11-29
 
     possible_existing_concept: NPU
 
     evidence:
+      - source: 03_Digests/Weekly/2026-11-29_weekly_digest.md
+        papers:
+          - "MixFold: Sub-4-Bit Mixed-Precision LLM Inference via Output-Channel Grouping on Mobile NPUs"
+        note: >
+          Abstract level only (Kim, Seo, Kim, You, Chen; arXiv:2611.26976).
+          A further unrelated group at the smartphone NPU tier (Qualcomm
+          Hexagon, Snapdragon 8 Elite Gen 5): matrix units support only a
+          few native integer datatypes, converting other weight formats on
+          the vector unit can erase the gain from fewer bits, and each
+          matrix-unit tile uses one datatype, so mixed precision must be
+          assigned to tile-aligned output-channel groups. Extends the
+          constraint from "operator in the static graph" to "datatype
+          native to the matrix unit". Status unchanged.
+
       - source: 03_Digests/Weekly/2026-10-05_weekly_digest.md
         papers:
           - "DCM-SAM: Defect-Conditioned Mixture of LoRA Experts for NPU-Deployed AM Defect Segmentation"
@@ -630,11 +644,26 @@ candidates:
     status: watching
 
     first_seen: 2026-10-01
-    last_seen: 2026-10-01
+    last_seen: 2026-11-29
 
     possible_existing_concept: Quantization
 
     evidence:
+      - source: 03_Digests/Weekly/2026-11-29_weekly_digest.md
+        papers:
+          - "One Checkpoint, Four Converters: Per Input Disagreement After On Device Conversion and a Probe Set That Catches It"
+        note: >
+          Abstract level only (Rane; arXiv:2611.29661; single author,
+          preprint). A probe set of the 200 training inputs with the
+          smallest source-model margin, chosen before any conversion,
+          flags every INT8 stack (ExecuTorch, LiteRT, ONNX Runtime,
+          TensorRT) that flips at least 0.5% of decisions and none of the
+          exact FP32 conversions -- a cheap pre-deployment detector of
+          decision-level damage that accuracy hides. Fifth unrelated
+          group, but desktop/server runtimes and not peer reviewed, so the
+          candidate's bar (MCU/NPU validation or a second peer-reviewed
+          positive result) is still unmet. Status unchanged.
+
       - source: 03_Digests/Monthly/2026-09_monthly_report.md
         papers:
           - "Predict Before You Deploy: Offline Prediction of Quantization-Induced Task Degradation for World Action Models"
