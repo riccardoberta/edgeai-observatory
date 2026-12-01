@@ -48,11 +48,32 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-09-02
-    last_seen: 2026-11-22
+    last_seen: 2026-12-01
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Monthly/2026-11_monthly_report.md
+        note: >
+          Monthly synthesis (2026-12-01). Across October-November this
+          candidate gained a fabricated 28nm analog PCM CiM/digital SoC
+          for edge GenAI (MEGATRON, arXiv:2609.35254), noise-aware
+          training for transformers on analog CiM (ABNAT,
+          arXiv:2610.22065), sensitivity-aware mixed ADC resolution
+          (SMART-AIMC, arXiv:2611.01707, listing level) and a fabricated
+          40nm ReRAM HDC learning chip (ReCIM-HD). The "tolerate /
+          calibrate / certify" split recorded in the September monthly
+          now has a fourth branch, selective precision (keep
+          accuracy-critical parts digital or at higher ADC resolution:
+          ReCIM-HD, SMART-AIMC). Data-hygiene flag for the reviewer,
+          carried from the 2026-11-15 weekly: the 2026-11-08 evidence
+          entry citing the memory-wall benchmark (arXiv:2611.03392)
+          contains no in-memory-computing device and appears misfiled;
+          it belongs to restricted-operator-set-codesign-mcu-npu and
+          memory-traffic-as-edge-cost-model. It is left in place because
+          the monitoring tasks do not remove evidence; the Consolidation
+          cycle should disregard it here. Status unchanged.
+
       - source: 03_Digests/Weekly/2026-11-22_weekly_digest.md
         papers:
           - "ReCIM-HD: A 40 nm On-Device Learning Accelerator with Hyperdimensional Computing via Importance-Based Hybrid Digital-ReRAM CIM"
@@ -203,14 +224,47 @@ candidates:
   - id: mcu-npu-tier-edge-gpu-hardware-gap
     title: "Edge GPU / Jetson-Class Hardware (Hardware Taxonomy Gap)"
 
-    status: watching
+    status: ready_for_review
 
     first_seen: 2026-09-02
-    last_seen: 2026-11-15
+    last_seen: 2026-12-01
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Monthly/2026-11_monthly_report.md
+        papers:
+          - "From Chat to Agents on the Edge: A Cross-Framework Characterization of LLM Inference on Edge GPUs"
+          - "Ambient Temperature Impact on the Thermal Behavior and Power Consumption of the NVIDIA Jetson AGX Orin in an Outdoor Enclosure"
+          - "Seeing at the Edge: Energy Characterization of Vision-Language Model Inference on Edge Platforms"
+        note: >
+          Monthly synthesis (2026-12-01), found through the monthly
+          Google Scholar sweep, not by any weekly. The second
+          independent characterization anchor this candidate was waiting
+          for: Do, He, Brooks, Wei (Harvard; 2026 IEEE International
+          Symposium on Workload Characterization, IISWC; abstract read
+          on Google Scholar, full text not read) characterize five LLM
+          inference frameworks (TensorRT-LLM, llama.cpp, vLLM, SGLang,
+          PyTorch) on Jetson AGX Orin and AGX Thor, which they describe
+          as the first published characterization on Thor. Reported: at
+          batch 1 kernel durations are within 1.3x across frameworks
+          while end-to-end per-token latency spans 3x on Orin (1.28x on
+          Thor, with a faster host); unsupported 4-bit paths run slower
+          than fp16; energy per token varies over 7x across paths;
+          model-family coverage ranges 18% to 100%; on unified memory,
+          co-located CPU work acts as a bandwidth tax (1.4-1.5x
+          slowdown); closed-form prefill/decode/energy models and a
+          memory-bandwidth-utilization predictor are given. Two further
+          characterization-type studies from unrelated groups support
+          the tier at snippet level: a thermal and power
+          characterization of the Jetson AGX Orin in an outdoor
+          enclosure (Krislauks et al., MDPI Electronics 2026) and an
+          energy characterization of VLM inference across Raspberry Pi
+          CPU/NPU and Orin CPU/GPU (Liao et al., arXiv:2610.20136). With
+          the Ghent/imec anchor (2025_Chakraborty) and Hydra, the
+          two-independent-characterization bar is met. Promoted watching
+          -> ready_for_review.
+
       - source: 03_Digests/Weekly/2026-11-15_weekly_digest.md
         papers:
           - "LazyWeights: Decode-on-Demand Edge LLMs"
@@ -272,13 +326,25 @@ candidates:
           University/imec), the first anchor for this candidate.
 
     rationale: >
-      A single paper so far. Given a well-established, unambiguously real
-      hardware category (unlike more speculative emerging-hardware gaps),
-      the bar is the same two-independent-anchor convention applied
-      elsewhere in Hardware — kept "watching" pending a second,
-      independent Jetson/edge-GPU characterization paper.
+      Originally a single characterization paper (Ghent/imec) in a
+      well-established, unambiguously real hardware category, held at
+      "watching" under the two-independent-anchor convention used
+      elsewhere in Hardware. The 2026-12-01 monthly synthesis found the
+      second independent anchor (the Harvard IISWC 2026 cross-framework
+      characterization on Jetson AGX Orin and Thor), with two smaller
+      snippet-level characterization studies from further groups, while
+      the weeklies kept recording Jetson-class boards as deployment
+      targets (Albireo, FoldQuantVLA, LazyWeights, TuringPAI on Orin-X).
+      Promoted to ready_for_review on 2026-12-01. The IISWC paper's
+      central finding -- the runtime software stack, not the GPU,
+      dominates batch-1 latency and decides which models deploy at all
+      -- is the edge-GPU-tier counterpart of
+      restricted-operator-set-codesign-mcu-npu, and its unified-memory
+      bandwidth finding belongs to memory-traffic-as-edge-cost-model;
+      the reviewer should decide tier scope jointly with those two and
+      with robotics-edge-ai-applications-gap.
 
-    action_hint: monitor for a second, independent edge-GPU/Jetson-class characterization paper before review
+    action_hint: review in the next Knowledge Base Consolidation cycle; read the IISWC 2026 paper in full (IEEE Xplore via unige.it, or the harvard.edu PDF), create a 02_Papers record for it, then decide between a new Hardware-branch concept (Edge GPU / Jetson-class SoCs) and a section in an existing page; decide jointly with robotics-edge-ai-applications-gap on tier scope
 
   - id: certified-selective-inference-imperfect-edge-accelerators
     title: "Certified / Risk-Aware Selective Inference for Imperfect Physical Edge Accelerators"
@@ -346,11 +412,30 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-09-13
-    last_seen: 2026-11-08
+    last_seen: 2026-12-01
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Monthly/2026-11_monthly_report.md
+        papers:
+          - "TuringPAI: A Foundation for On-Device Physical AI"
+          - "MCUFlowNet: Hardware-Aware Neural Architecture Search for Optical Flow on Microcontrollers"
+          - "Cyber-Resilient Mapless Navigation for Autonomous Mobile Robots: Cloud-Independent Edge Inference with Distilled Vision-Language Semantic Embeddings"
+        note: >
+          Monthly synthesis (2026-12-01). The November evidence spans
+          both ends of the hardware range the reviewer must scope: an
+          industry 0.65B vision-language base for driving and
+          manipulation VLAs producing trajectories at 12 Hz on a single
+          Orin-X SoC (TuringPAI, XPeng, arXiv:2611.25474, 2026-11-22
+          digest), optical flow for drone obstacle avoidance on an
+          Ethos-U55 MCU (MCUFlowNet, 2026-11-08 digest), and, from the
+          Scholar sweep at snippet level, cloud-independent navigation
+          for mobile robots on a Jetson Orin Nano (Kang et al., MDPI
+          Electronics 2026). Status unchanged; the tier-scope question
+          is now best decided together with
+          mcu-npu-tier-edge-gpu-hardware-gap, which this cycle promoted.
+
       - source: 03_Digests/Weekly/2026-10-05_weekly_digest.md
         papers:
           - "EdgeDAE: Acceleration of Diffusion Action Experts for Real-Time Physical AI with Tiny VLAs on Edge FPGA-GPU Systems"
@@ -489,11 +574,28 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-09-27
-    last_seen: 2026-11-29
+    last_seen: 2026-12-01
 
     possible_existing_concept: NPU
 
     evidence:
+      - source: 03_Digests/Monthly/2026-11_monthly_report.md
+        papers:
+          - "From Chat to Agents on the Edge: A Cross-Framework Characterization of LLM Inference on Edge GPUs"
+        note: >
+          Monthly synthesis (2026-12-01), cross-tier context rather than
+          an MCU-tier anchor. The IISWC 2026 Jetson characterization
+          (Do, He, Brooks, Wei; Scholar abstract) reaches the same
+          conclusion one tier up: deployability (model-family coverage
+          18% to 100% across five runtimes) and low-bit benefit
+          (unsupported 4-bit paths slower than fp16) are properties of
+          the runtime stack. Read across October-November, the evidence
+          for this candidate now spans MCU NPUs (LiSenNet, NPLSD, NAVIR,
+          SpikeDuet), smartphone NPUs (DCM-SAM, MixFold) and edge GPUs,
+          which strengthens the case for a Frameworks-side treatment
+          (vendor toolchain and runtime coverage) in addition to an
+          NPU.md section. Status unchanged.
+
       - source: 03_Digests/Weekly/2026-11-29_weekly_digest.md
         papers:
           - "MixFold: Sub-4-Bit Mixed-Precision LLM Inference via Output-Channel Grouping on Mobile NPUs"
@@ -733,11 +835,39 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-10-01
-    last_seen: 2026-11-22
+    last_seen: 2026-12-01
 
     possible_existing_concept: On-device_Learning
 
     evidence:
+      - source: 03_Digests/Monthly/2026-11_monthly_report.md
+        papers:
+          - "Few-Shot Prototype Head Adaptation for On-Device ECG Personalization on PSoC 6"
+          - "Design Space Exploration of Deep Neural Networks for Embedded Microcontroller Platforms"
+          - "Training on Edge Devices: Algorithmic Innovations, Hardware Constraints, and Efficiency Trade-Offs - A Systematic Literature Review"
+        note: >
+          Monthly synthesis (2026-12-01). Read across October-November
+          the weeklies show a sub-pattern none of them could name alone:
+          on-device adaptation that avoids back-propagation in the
+          always-on path -- prototype updates (acoustic continual
+          anomaly detection, 2026-11-15; Hypnos, 2026-11-22),
+          hyperdimensional learning (ReCIM-HD), local learning
+          (LocalTrain, 2026-10-18), forward-only re-normalization
+          (FORGE) and zeroth-order NPU training (QScheduler). The
+          Scholar sweep adds, at snippet level: a few-shot
+          prototype-head adaptation for ECG personalization on a PSoC 6
+          MCU (Silva et al., IEEE Embedded Systems Letters 2026); a FAU
+          dissertation proposing fully quantized on-device training for
+          MCUs and unsupervised on-device training with VAEs (Deutel,
+          open.fau.de, November 2026); and a systematic review of
+          training on edge devices (Tareq, Dawwd, Al-Saegh; MDPI Chips
+          2026), the citable survey for this sub-area. Suggests the
+          reviewer frame the On-device_Learning extension around three
+          regimes: integer-only back-propagation,
+          gradient-free/forward-only adaptation, and deferred
+          consolidation on a better-provisioned device. Status
+          unchanged.
+
       - source: 03_Digests/Weekly/2026-11-22_weekly_digest.md
         papers:
           - "Hypnos: A Dual-Phase End-to-End Platform for Scalable Continual Learning at the Edge"
@@ -908,3 +1038,104 @@ candidates:
       and unverified.
 
     action_hint: before review, read eODL, the SRAM-budgeting paper and QScheduler in full (EWSN PDF is open; the JSA article needs unige.it access) and confirm they are independent; then extend Algorithms/On-device_Learning.md with an integer-only / NPU-constrained / resource-accounted training subsection rather than opening a new concept
+
+  - id: memory-traffic-as-edge-cost-model
+    title: "Memory Traffic, Not Arithmetic, as the Cost Model for Edge Inference and Adaptation (Cross-Tier Pattern)"
+
+    status: watching
+
+    first_seen: 2026-12-01
+    last_seen: 2026-12-01
+
+    possible_existing_concept: null
+
+    evidence:
+      - source: 03_Digests/Monthly/2026-11_monthly_report.md
+        papers:
+          - "From Chat to Agents on the Edge: A Cross-Framework Characterization of LLM Inference on Edge GPUs"
+          - "Profiling Quantized Edge Inference via Memory-Bus Observability"
+        note: >
+          Created by monthly synthesis (2026-12-01); no single weekly
+          justified it, and the 2026-11-15 weekly explicitly deferred it
+          ("if this continues, it may justify a 'memory traffic as the
+          cost model' candidate"). It continued in every November week
+          (see the entries below). The Scholar sweep adds the edge-GPU
+          instance: on Jetson unified memory, co-located CPU work slows
+          every LLM engine by 1.4-1.5x as a bandwidth tax, and the
+          authors give a memory-bandwidth-utilization predictor (Do, He,
+          Brooks, Wei, IISWC 2026; abstract read). A snippet-level IEEE
+          paper (Alvarez, Perez-Pons, 2026) profiles quantized MCU
+          inference through memory-bus observability, the same quantity
+          seen from the security side.
+      - source: 03_Digests/Weekly/2026-11-29_weekly_digest.md
+        papers:
+          - "Pando: Noise-Coupled Parallel Draft Trees for Efficient Edge Speculative Decoding"
+        note: >
+          Speculative decoding analysed with ridge-point (roofline)
+          normalisation across edge hardware; the digest records the
+          conclusion that edge decoding is memory-bound, which is what
+          makes parallel drafting pay off. Abstract level.
+      - source: 03_Digests/Weekly/2026-11-22_weekly_digest.md
+        papers:
+          - "blaris: Windowless Random-Access LZSS for Constrained Microcontrollers"
+        note: >
+          MCU-tier instance (also noted, not selected): random-access
+          decompression designed for execute-in-place flash, i.e. the
+          flash-to-SRAM path rather than compute is the resource being
+          optimised (548-784 B flash, 104-112 B RAM on RV32IMC).
+          Abstract level.
+      - source: 03_Digests/Weekly/2026-11-15_weekly_digest.md
+        papers:
+          - "LazyWeights: Decode-on-Demand Edge LLMs"
+          - "TQIR: Trellis Quantization with Integer Reconstruction for Bandwidth-Efficient Edge LLM Acceleration"
+          - "The World Model Planning Accelerator (WMPA)"
+        note: >
+          Three unrelated groups in one week treat weight or state
+          traffic as the binding cost: entropy-coded weights decoded in
+          the memory path with capacity binding on a 4 GB Jetson Nano
+          and bandwidth on an Orin Nano Super (LazyWeights); trellis
+          codes constrained to INT8/INT4 for bandwidth-efficient integer
+          GEMM (TQIR); and a near-memory architecture motivated by
+          DreamerV3 RSSM rollouts being memory-bandwidth bound (WMPA,
+          analysis and simulation only). Abstract level.
+      - source: 03_Digests/Weekly/2026-11-08_weekly_digest.md
+        papers:
+          - "TinyML Hits the Memory Wall: A Benchmark of Ten Sub-Watt Edge Devices"
+        note: >
+          MCU/NPU anchor (Bonazzi, Capogrosso, ..., Magno;
+          arXiv:2611.03392; abstract level, re-confirmed by the Scholar
+          snippet): across ten sub-watt devices, accelerator latency
+          follows the bytes of weights and activations, not MACs; MAC
+          count is called a misleading cost proxy.
+      - source: 03_Digests/Weekly/2026-10-05_weekly_digest.md
+        papers:
+          - "Right In-Place (RiP) Convolution: A Simple, General, and Near-Optimal Strategy for Memory-Efficient CNN Inference"
+          - "16-bit Precision of Convolutional Neural Networks on Microcontroller Units for 8-bit Costs"
+        note: >
+          Earlier MCU-tier context: peak-SRAM-optimal in-place
+          convolution, and W16A16 reported as cheap as W8A8 on Armv7E-M
+          for microarchitectural (load/store) reasons rather than
+          arithmetic ones. Context only.
+
+    rationale: >
+      A cross-tier pattern visible only across a month of weeklies: from
+      sub-watt MCUs with NPUs, through Jetson-class unified memory, to
+      LLM and world-model accelerators, independent groups report that
+      latency and energy track bytes moved (weights, KV or state,
+      activations, flash-to-SRAM traffic) rather than MACs or bit width,
+      and design around it (entropy-coded or bandwidth-shaped weight
+      formats, near-memory compute, in-place operators, execute-in-place
+      decompression, roofline-normalised decoding). The Knowledge Base
+      has no concept that states the cost model itself: Quantization and
+      Compression treat bit width and size as the objective, and NPU
+      treats accelerators as throughput engines. Distinct from
+      restricted-operator-set-codesign-mcu-npu (which is about whether
+      an operator runs at all) and from the closed
+      mcu-npu-measurement-infrastructure decision (which is about how to
+      measure); this candidate is about which quantity a cost model
+      should predict. Kept at "watching": almost every anchor is
+      abstract-level, several are preprints, and the pattern needs at
+      least one paper that tests a memory-traffic cost model against
+      MAC-based prediction on MCU-class hardware.
+
+    action_hint: watch for a paper that explicitly compares a memory-traffic (bytes-moved / roofline) cost model with MAC-based prediction on Cortex-M or MCU-NPU hardware, and read the memory-wall benchmark in full; then decide between a cross-cutting "cost models" section in Hardware/NPU.md or Algorithms/Quantization.md and a separate concept; review jointly with restricted-operator-set-codesign-mcu-npu
