@@ -574,11 +574,22 @@ candidates:
     status: ready_for_review
 
     first_seen: 2026-09-27
-    last_seen: 2026-12-01
+    last_seen: 2026-12-06
 
     possible_existing_concept: NPU
 
     evidence:
+      - source: 03_Digests/Weekly/2026-12-06_weekly_digest.md
+        papers:
+          - "Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls"
+        note: >
+          Cross-tier support (DATE 2027; Ma et al.; arXiv:2612.05714;
+          abstract level): on a Rockchip SoC, NPU usefulness depends on
+          matrix-multiplication shape and on the NPU's limited addressable
+          memory, and is resolved in the runtime (a llama.cpp NPU backend
+          with memory-budgeted, shape-aware placement: +32.9% prefill,
+          +20.2% decode over shape-unaware placement). SoC tier, not MCU;
+          status unchanged.
       - source: 03_Digests/Monthly/2026-11_monthly_report.md
         papers:
           - "From Chat to Agents on the Edge: A Cross-Framework Characterization of LLM Inference on Edge GPUs"
@@ -1045,11 +1056,29 @@ candidates:
     status: watching
 
     first_seen: 2026-12-01
-    last_seen: 2026-12-01
+    last_seen: 2026-12-06
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Weekly/2026-12-06_weekly_digest.md
+        papers:
+          - "Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding"
+          - "Intelligence per Iteration: Auditing the Cost of Looped Models on Edge Devices"
+        note: >
+          First peer-reviewed anchor (Glimpse, HPCA 2027; Fang, ...,
+          Verhelst; arXiv:2611.39994; abstract level): speculative
+          verification is bound by reloading the prefix KV cache, so
+          draft attention scores select which KV chunks to load, with an
+          on-chip selection unit (2.7% NPU area); 1.33-1.74x speed-up and
+          1.40-1.76x energy efficiency over EAGLE-3 at 2K-64K context.
+          Same group as Pando and smartphone tier, so not independent of
+          that entry. Adjacent support from an unrelated group (Kolawole,
+          Jim, Busoye, Smith; arXiv:2611.39471; abstract level): across
+          47 devices including MCU NPUs, FLOP estimates miss on-device
+          cost by up to 97x, but the replacement is measured per-iteration
+          energy rather than a bytes-moved model. Bar in action_hint
+          still unmet; status unchanged.
       - source: 03_Digests/Monthly/2026-11_monthly_report.md
         papers:
           - "From Chat to Agents on the Edge: A Cross-Framework Characterization of LLM Inference on Edge GPUs"
