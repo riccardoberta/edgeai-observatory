@@ -12,11 +12,17 @@ Abdulkadhim and Repas approach the same space from a different, evaluation-focus
 
 These two papers approach the space from different angles that already suggest useful substructure: one is architecture- and training-methodology-focused, building a specific multimodal system; the other is evaluation-methodology-focused, defining how to measure generative-AI edge deployments, with no new model architecture of its own.
 
+Measured energy studies are beginning to separate the cost structure of generative inference across platforms: [[2026_Liao_VLMEnergyEdge|Liao et al. (2026)]] find that a Jetson Orin Nano Super GPU and a Raspberry Pi 5 with an add-on NPU reach statistically indistinguishable energy per token for vision-language models, but the GPU has a much lower fixed cost per request and the NPU a lower cost per generated token, so the cheaper platform depends on output length. At the hardware frontier, [[2026_Nadalini_MEGATRON|Nadalini et al. (2026)]] target small generative models with a fabricated PCM analog compute-in-memory SoC, though their language-model results are modeled on a larger hypothetical configuration rather than measured end to end (see [[In-Memory_Computing]]).
+
 ## Key papers
 
 [[2026_Giorgetti_VQAEdge]] — practical tutorial and proof-of-concept system for lightweight multimodal VQA on STM32MP2 (NPU-accelerated), chained into a full spoken-question/spoken-answer generative pipeline (speech-to-text, VQA, small language model, text-to-speech); real on-device latency/power/memory measurements for all four stages; released code and trained models. Co-authored within EliosLab (DITEN, University of Genoa).
 
 [[2026_Abdulkadhim_LEAF]] — LLM Edge Assessment Framework: a five-pillar (Circular Economy Score, Joules/Token, Tokens/Second, semantic-accuracy score, end-to-end latency) benchmarking methodology for generative AI at the edge, validated across five hardware classes; finds that repurposed legacy consumer hardware can outperform modern purpose-built edge system-on-chips on energy-per-task efficiency.
+
+[[2026_Liao_VLMEnergyEdge]] — externally metered energy characterization of vision-language-model inference on an edge GPU and a CPU-plus-NPU board, separating per-request and per-token cost.
+
+[[2026_Nadalini_MEGATRON]] — fabricated 28 nm PCM compute-in-memory SoC aimed at edge generative workloads, with modeled small-language-model results.
 
 ## Open problems
 
@@ -38,4 +44,4 @@ Cross-hardware, cross-modality generative-AI benchmarking: extend LEAF's five-pi
 
 ## Links
 
-[[Distillation]], [[Vision]], [[NPU]], [[Quantization]], [[MoE_Edge_LLM_Serving]]
+[[Distillation]], [[Vision]], [[NPU]], [[Quantization]], [[MoE_Edge_LLM_Serving]], [[Edge_GPU]], [[In-Memory_Computing]], [[Robotics]]

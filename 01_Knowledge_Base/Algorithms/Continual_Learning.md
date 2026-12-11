@@ -12,6 +12,8 @@ A more recent direction, motivated by sensor-data privacy, replaces gradient-bas
 
 Two lines of work bring continual learning specifically to TinyML-class hardware. [[2021_Ravaglia_TinyMLContinualLearningLatentReplays|Ravaglia]] et al. (IEEE JETCAS, 2021) validate *quantized latent replay* end to end on real embedded hardware (GAP8-class, see [[RISC-V]]) within under 64 MB of memory: instead of storing raw exemplars, the method stores compact, low-bitwidth intermediate activations — directly bridging this concept with [[Quantization]] and giving it its first hardware-validated (not simulated) anchor. [[2024_Rub_ContinualIncrementalTinyML|Rüb]] et al. (2024) tackle the same memory-budget problem from a different angle, purpose-built for microcontroller-class deployment: rather than protecting weight importance (EWC) or replaying exemplars (iCaRL), they distill prior-task data into a compact synthetic dataset cheap enough to retain within microcontroller memory, paired with a mechanism that grows the network as new classes are added.
 
+A system-level answer to the memory cost of rehearsal is to split learning across devices and time: [[2026_Guedes_Hypnos|Guedes et al. (2026)]] perform gradient-free prototype updates on a RISC-V microcontroller during use and defer rehearsal-based gradient consolidation to a charger-side device holding the replay buffer, reporting 78.6-81.6% on CORe50 NICv2-391 with 22x less learning compute per step than quantized latent replay (see [[On-device_Learning]]).
+
 ## Key papers
 
 [[2017_Kirkpatrick_OvercomingCatastrophicForgetting]] — Elastic Weight Consolidation, a Fisher-Information-based regularization method that mitigates catastrophic forgetting without retaining old data.
@@ -28,6 +30,8 @@ Two lines of work bring continual learning specifically to TinyML-class hardware
 
 [[2026_Paula_SLMStabilityMonitoring]] — sequential LoRA personalization of small language models studied through checkpoint-level monitoring of forgetting and reference-set drift; shows that lightweight distributional diagnostics (divergence from the base model on a fixed reference set) reveal harmful adaptation that task-level accuracy alone hides.
 
+[[2026_Guedes_Hypnos]] — dual-phase continual learning that keeps only gradient-free prototype updates on the microcontroller and defers replay-based consolidation to a better-provisioned charger-side device.
+
 ## Open problems
 
 Detecting task boundaries automatically in continuous, drifting data streams, rather than assuming known task switches, as classic EWC does. Making importance-estimation methods (Fisher-based or otherwise) cheap enough to fit the memory budgets of MCU-class on-device learning. Avoiding degraded protection from EWC-style methods over very long sequences of tasks.
@@ -42,4 +46,4 @@ An empirical study of catastrophic forgetting in a real always-on EdgeAI applica
 
 ## Links
 
-[[On-device_Learning]], [[Federated_Learning]]
+[[On-device_Learning]], [[Federated_Learning]], [[RISC-V]]

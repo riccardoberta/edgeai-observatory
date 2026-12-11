@@ -12,6 +12,8 @@ Two more recent threads push this broadening further. Spatz ([[2023_Perotti_Spat
 
 XpulpNN ([[2021_Garofalo_XpulpNN|Garofalo]], Tagliavini, Conti, Benini, and Rossi, 2021), from the same Bologna research group behind GAP-8 and Spatz, extends the RISC-V ISA itself with 4-bit and 2-bit SIMD (single-instruction-multiple-data) instructions plus a fused dot-product/load execution paradigm, reporting near-linear (not sub-linear) speedup with reduced precision — directly answering the question of whether the ISA itself, not just the surrounding software stack, can support quantized-model deployment efficiently.
 
+RISC-V microcontroller platforms are also used as hosts for on-device adaptation: [[2026_Guedes_Hypnos|Guedes et al. (2026)]] build a continual-learning platform on an open RISC-V microcontroller (prototyped on FPGA, with 28 nm post-synthesis estimates) that performs gradient-free prototype updates locally and defers gradient-based consolidation to a charger-side device.
+
 ## Key papers
 
 [[2014_Asanovic_RISCVCaseForFree]] — the founding argument for an open, royalty-free ISA, the precondition that makes RISC-V-based EdgeAI hardware (like GAP-8 below) viable as a vendor-lock-in-free alternative to Arm.
@@ -25,6 +27,8 @@ XpulpNN ([[2021_Garofalo_XpulpNN|Garofalo]], Tagliavini, Conti, Benini, and Ross
 [[2021_Garofalo_XpulpNN]] — RISC-V ISA extended with 4-bit/2-bit SIMD instructions and a fused dot-product/load execution paradigm, achieving near-linear speedup for quantized neural-network inference.
 
 [[2026_Hubinet_RISCVFloat16Training]] — hardware-software co-design showing that the standard `Zfh`/`Zvfh` float16 extensions make on-device *training* feasible on a resource-constrained single RISC-V core, with the ISA extension's area cost measured on an RV64GC out-of-order FPGA softcore (+1.15% LUT6).
+
+[[2026_Guedes_Hypnos]] — continual-learning platform on an open RISC-V microcontroller with gradient-free on-device updates and deferred consolidation.
 
 ## Open problems
 
@@ -40,4 +44,4 @@ Benchmarking RISC-V vector-extension accelerators versus fixed-function CNN acce
 
 ## Links
 
-[[Cortex-M]], [[microTVM_TVM]], [[Quantization]], [[NAS]]
+[[Cortex-M]], [[microTVM_TVM]], [[Quantization]], [[NAS]], [[On-device_Learning]], [[In-Memory_Computing]]

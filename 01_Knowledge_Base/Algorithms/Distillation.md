@@ -40,4 +40,4 @@ Distillation from large Transformer models to compact CNNs/RNNs for inference on
 
 ## Links
 
-[[Quantization]], [[Pruning]], [[NAS]]
+[[Quantization]], [[Pruning]], [[NAS]], [[Robotics]]

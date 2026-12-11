@@ -14,6 +14,8 @@ A genuinely edge-native MoE serving system (Yang et al., "FreeToken", authored b
 
 Further recent additions reinforce that this cluster's center of gravity is *serving infrastructure* — memory management, scheduling, communication-efficient fine-tuning — rather than new model architectures or compression algorithms: OS-level memory management for on-device LLM serving under real multitasking, measured on real Android hardware ("mzCache"); split federated LLM fine-tuning that exploits weight tying so clients can upload activations once and then go offline, extending [[Federated_Learning]] into the LLM fine-tuning regime under intermittent connectivity ("Just Talk Once"); and a hardware-accelerator co-design for block-diffusion LLMs modeled on Jetson-class platforms.
 
+Characterization of the serving stack itself shows how much of edge LLM performance is decided by the runtime rather than the accelerator: on Jetson AGX Orin and Thor, [[2026_Do_EdgeGPULLMCharacterization|Do et al. (2026)]] find GPU kernel time within about 1.3x across five frameworks while end-to-end per-token latency spans 3x, energy per token varies more than sevenfold, unsupported 4-bit paths run slower than fp16, and memory-heavy CPU work slows decoding by 1.43-1.50x through shared memory bandwidth (see [[Edge_GPU]]).
+
 ## Key papers
 
 [[2017_Shazeer_SparselyGatedMoE]] — the gating-network-plus-top-k-sparse-routing MoE layer design underlying essentially every production MoE model this cluster's serving systems deploy; the foundational architectural anchor.
@@ -35,6 +37,8 @@ Further recent additions reinforce that this cluster's center of gravity is *ser
 [[2026_Yang_FreeToken]] — edge-native MoE serving system continuously remapping computation across a personal machine's heterogeneous GPU/CPU/PCIe resources; the sharpest evidence yet for the "how edge is edge" open problem below; open release.
 
 [[2026_Taherin_Hydra]] — phase-aware (prefill/decode) LLM inference characterization across three Jetson AGX hardware generations, 13 models, and 5 execution formats; finds that quantization does not predict power draw monotonically, and that backend structure changes where latency is actually introduced — measurement infrastructure this cluster's scheduling and co-design work could adopt for evaluation.
+
+[[2026_Do_EdgeGPULLMCharacterization]] — cross-framework characterization of LLM inference on Jetson AGX Orin and Thor, quantifying runtime-stack effects on latency, energy and model coverage, with closed-form prefill/decode/energy models.
 
 ## Open problems
 
@@ -62,4 +66,4 @@ Backend-aware scheduling for on-device LLM inference in open frameworks: reprodu
 
 ## Links
 
-[[Quantization]], [[Compression]], [[Federated_Learning]], [[NPU]], [[RISC-V]], [[Cortex-M]], [[Hardware_Security_of_Edge_AI_Accelerators]] (YAVIN, a member of that concept, evaluates its security overhead on the same quantized edge-class LLM execution regime this cluster serves), [[Generative_EdgeAI]] (the application-level counterpart — this concept is about serving/scheduling infrastructure, that one about end-user generative/multimodal systems built on top of it)
+[[Quantization]], [[Compression]], [[Federated_Learning]], [[NPU]], [[RISC-V]], [[Cortex-M]], [[Hardware_Security_of_Edge_AI_Accelerators]] (YAVIN, a member of that concept, evaluates its security overhead on the same quantized edge-class LLM execution regime this cluster serves), [[Generative_EdgeAI]] (the application-level counterpart — this concept is about serving/scheduling infrastructure, that one about end-user generative/multimodal systems built on top of it), [[Edge_GPU]]

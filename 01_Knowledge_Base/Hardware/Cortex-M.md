@@ -8,6 +8,8 @@ The entire software ecosystem for this target developed in response to its const
 
 [[2024_Deutel_OnDeviceTrainingQuantizedCortexM|Deutel]] et al. (2024) push the Cortex-M envelope beyond inference-only deployment, showing that fully quantized *training* — not just inference — is feasible directly on Cortex-M0+/M4/M7 hardware via a dynamic partial-gradient-update scheme, extending what these cores can do in place without offloading to a server (see also [[On-device_Learning]]).
 
+With microcontrollers that integrate an NPU beside the core, such as the STM32N6 (a Cortex-M55 with ST's Neural-ART accelerator), the Cortex-M core increasingly acts as the host that runs whatever the accelerator cannot: [[2026_Capogrosso_TinyMLCubeSat|Capogrosso and Magno (2026)]] restrict a CubeSat Earth-observation pipeline to convolutional networks so that the NPU, not the core, executes them, with custom and control-flow operators left on the CPU (see [[NPU]]).
+
 ## Key papers
 
 [[2020_Lin_MCUNet]] — joint architecture-search-plus-inference-engine co-design (TinyNAS + TinyEngine) enabling ImageNet-scale classification on genuine microcontroller-class hardware; foundational to this concept's own on-device-training lineage.
@@ -30,6 +32,8 @@ The entire software ecosystem for this target developed in response to its const
 
 [[2025_Neth_UnIT]] — input-dependent, inference-time unstructured pruning designed for microcontrollers without SIMD or parallel compute, showing that irregular sparsity can pay off on the lowest hardware tier when the skipping decision is made at run time rather than at compile time.
 
+[[2026_Capogrosso_TinyMLCubeSat]] — CubeSat Earth-observation pipeline on an STM32N6, where pruning, INT8 quantization and convolution-only models keep work on the Neural-ART NPU and off the Cortex-M55 host.
+
 ## Open problems
 
 Exploiting the new Helium (MVE) vector instructions on Cortex-M55/M85, still poorly covered in the literature. Efficient support for architectures other than classic CNNs — for example lightweight attention.
@@ -44,4 +48,4 @@ Benchmarking new architectures (NAS-derived, distilled) on real Cortex-M hardwar
 
 ## Links
 
-[[CMSIS-NN]], [[TensorFlow_Lite_Micro]], [[microTVM_TVM]]
+[[CMSIS-NN]], [[TensorFlow_Lite_Micro]], [[microTVM_TVM]], [[NPU]]

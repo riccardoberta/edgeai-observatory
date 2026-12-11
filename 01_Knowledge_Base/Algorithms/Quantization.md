@@ -12,6 +12,8 @@ A 2025 review (Kang) takes stock of this now-fragmented landscape, situating pos
 
 Two further surveys ground quantization in the hardware that actually executes it, rather than treating it as a purely algorithmic technique: [[2020_Deng_ModelCompressionHardwareAccelerationSurvey|Deng]] et al. (Proceedings of the IEEE, 2020) treat quantization jointly with hardware acceleration, directly bearing on the open problem below about hardware support for sub-8-bit precision; and [[2025_Abushahla_QuantizationMicrocontrollersSurvey|Abushahla]] et al. (2025) explicitly connect quantization methods to the runtime libraries and hardware platforms that execute them. [[2025_Husom_SustainableLLMInferenceEdgeAI|Husom]] et al. (2025) provide the largest empirical dataset of its kind — energy, latency, and accuracy measured jointly across 28 quantized LLMs on a real Raspberry Pi 4 — grounding recent quantization-tradeoff claims in one consistent real-hardware measurement, rather than comparisons pieced together across papers with different setups.
 
+In robotics, closed-loop task success rather than offline accuracy becomes the acceptance criterion for a quantized model (see [[Robotics]]). [[2026_Ho_FoldQuantVLA|Ho et al. (2026)]] run vision-language-action policies natively at 4-bit weights and activations on an edge GPU and find that keeping two projection types at 8 bits restores real-robot success at almost no latency cost, while [[2026_Xu_PreDE|Xu et al. (2026)]] calibrate an offline rule on action deviations that accepts, rejects or defers a quantization configuration before any robot trial. Both point to the same lesson: a few specific layers, not the nominal bit width, decide whether a quantized policy still works, and predicting that damage before deployment is an open algorithmic problem.
+
 ## Key papers
 
 [[2017_Jacob_QuantizationIntegerOnlyInference]] — the 8-bit affine scheme and quantization-aware training, the basis of the entire subsequent mobile/embedded inference stack.
@@ -46,6 +48,10 @@ Two further surveys ground quantization in the hardware that actually executes i
 
 [[2025_Husom_SustainableLLMInferenceEdgeAI]] — large-scale (28 models) empirical characterization of energy, latency, and accuracy jointly across quantization levels on a real Raspberry Pi 4.
 
+[[2026_Ho_FoldQuantVLA]] — native W4A4 execution of vision-language-action models on Jetson AGX Orin, showing that protecting a few projection types at 8 bits restores closed-loop task success.
+
+[[2026_Xu_PreDE]] — offline accept/reject/defer prediction of quantization-induced task degradation for world action models, validated in real-robot trials.
+
 ## Open problems
 
 Extension to sub-8-bit precision while keeping implementation simplicity and hardware support. Automating the choice of which layers to quantize aggressively. Data-free quantization, useful when the original training set of a model is not available.
@@ -60,4 +66,4 @@ A comparative study between quantization-aware training and more recent post-tra
 
 ## Links
 
-[[Pruning]], [[Compression]], [[CMSIS-NN]], [[TensorFlow_Lite_Micro]]
+[[Pruning]], [[Compression]], [[CMSIS-NN]], [[TensorFlow_Lite_Micro]], [[Robotics]], [[Edge_GPU]]

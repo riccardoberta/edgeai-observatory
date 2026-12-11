@@ -12,6 +12,8 @@ The main limitation of unstructured pruning is that it does not automatically tr
 
 A significant methodological caution for the whole field comes from [[2020_Blalock_StateOfNeuralNetworkPruning|Blalock]] et al.'s "What is the State of Neural Network Pruning?" (MLSys 2020) — not a new method, but a critical meta-analysis of 81 pruning papers finding that inconsistent evaluation practices (different baselines, metrics, and operating points) make most claimed improvements incomparable across papers. The paper introduces ShrinkBench, a standardized evaluation framework, and its finding is worth keeping in mind when reading any single paper's reported comparison in this concept, including Eccles et al.'s, which is evaluated only against an unstructured pruning-at-initialization baseline.
 
+Aggressive structured pruning of very large models can be recovered offline: [[2026_Kim_PrunedVLARecovery|Kim et al. (2026)]] width-prune the language backbone of vision-language-action policies by up to 87% and restore them with hidden-state distillation from the unpruned model; at 72% removal the policy runs 2.23x faster with 62% less memory on a manipulator's on-board Jetson Thor while keeping real-robot task success (see [[Robotics]], [[Distillation]]).
+
 ## Key papers
 
 [[1990_LeCun_OptimalBrainDamage]] — original Hessian-based saliency criterion for removing unimportant weights; the conceptual ancestor of all later magnitude/saliency pruning.
@@ -28,6 +30,8 @@ A significant methodological caution for the whole field comes from [[2020_Blalo
 
 [[2025_Neth_UnIT]] — unstructured pruning decided at inference time, per input, by skipping multiply-accumulate operations that the current activation pattern makes unnecessary; no retraining and no sparse-hardware support needed, validated on an MSP430 microcontroller with 11–82% fewer MACs and 27–84% lower energy than training-time-pruned models, and accuracy that matches or exceeds retrained models under domain shift.
 
+[[2026_Kim_PrunedVLARecovery]] — width pruning of a vision-language-action backbone recovered by offline hidden-state distillation, measured on a robot's on-board edge GPU.
+
 ## Open problems
 
 Automating the compression ratio per layer as a function of the target hardware. Now that structured pruning at initialization has been shown to deliver real, hardware-realizable speedups at seconds-scale generation cost (Eccles et al.), how does it compare in final accuracy and speedup against post-training structured pruning (Deep-Compression-style) and NAS-guided pruning, not only against unstructured pruning-at-initialization as in its own evaluation? Does its seconds-scale generation advantage hold at the microcontroller (Cortex-M) tier, or only on the edge-server/mobile-class hardware it was likely evaluated on?
@@ -42,4 +46,4 @@ A comparison between classic unstructured pruning and modern structured pruning 
 
 ## Links
 
-[[Quantization]], [[Compression]], [[NAS]]
+[[Quantization]], [[Compression]], [[NAS]], [[Robotics]], [[Distillation]]

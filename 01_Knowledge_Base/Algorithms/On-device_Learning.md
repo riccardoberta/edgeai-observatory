@@ -12,6 +12,8 @@ TinyTrain ([[2024_Kwon_TinyTrain|Kwon]] et al., ICML 2024) tackles a second cons
 
 [[2022_Freitag_OnDeviceTrainingMCUFederated|Freitag]] et al. (2022) provide an earlier, real-hardware data point specifically for combining on-device training with federated learning: implementing the full training loop directly on microcontrollers for a keyword-spotting task, and characterizing — through physical-device experiments rather than simulation — how federated-round frequency trades off against bandwidth usage and training time (see also [[Federated_Learning]]).
 
+**Training under an inference-only runtime.** A newer line of work starts from a different constraint: the deployed device may have a runtime or accelerator that executes only integer forward passes. Three regimes can be distinguished. The first keeps back-propagation but makes it integer-only or memory-budgeted, as in the fully quantized Cortex-M training loop of [[2024_Deutel_OnDeviceTrainingQuantizedCortexM|Deutel et al. (2024)]] and the sparse updates of [[2024_Kwon_TinyTrain|TinyTrain]]. The second avoids the backward pass altogether. Here two sub-cases differ in what is updated: [[2026_Amaral_QScheduler|Amaral et al. (2026)]] update weights with zeroth-order gradient estimates computed from INT8 forward passes on the STM32N6 Neural-ART NPU, which has no backward-pass primitives, and show that the perturbation must be at least one quantization step or the estimate collapses (only the last layer is trained, the accuracy tables are fake-quantization simulations, and the on-device run reports training curves without energy); [[2026_Rehan_FORGE|Rehan et al. (2026)]] instead adapt no weights at all, re-centering per-channel statistics of a batch-norm-folded integer model at test time, recovering 20.9 points on CIFAR-10-C at a measured cost of 8.3 mJ (6.8% overhead) per inference on an ESP32-S3. The third regime splits learning across time and devices: [[2026_Guedes_Hypnos|Guedes et al. (2026)]] run cheap gradient-free prototype updates on a RISC-V microcontroller during daily use and defer rehearsal-based gradient consolidation to a smart charger, reaching 78.6-81.6% on CORe50 NICv2-391 with 22x less learning compute per step than quantized latent replay (FPGA prototype and 28 nm post-synthesis estimates, not silicon). On the hardware side, [[2026_Fan_ReCIMHD|Fan et al. (2026)]] show a fabricated 40 nm chip that learns with hyperdimensional computing in a ReRAM compute-in-memory macro, a gradient-free learning rule that maps naturally onto analog in-memory hardware (see [[In-Memory_Computing]]). Across these papers the cost of adaptation, not its feasibility, is the object of study, yet measured on-device energy for training is still reported by only a minority of them.
+
 ## Key papers
 
 [[2022_Saha_MLMicrocontrollerClassHardwareReview]] — broad, full-pipeline review of microcontroller-class machine learning (algorithm, compression, runtime, hardware) treating on-device training and adaptation as one explicit pipeline stage.
@@ -38,18 +40,30 @@ TinyTrain ([[2024_Kwon_TinyTrain|Kwon]] et al., ICML 2024) tackles a second cons
 
 [[2026_Chen_Lonic]] — algorithm-hardware co-design for fully local online training of spiking neural networks at INT4 precision, with multiplier-free integer processing arrays; reports 17x and 66x better energy efficiency than an Apple M4 and an Nvidia V100 respectively, and released code.
 
+[[2026_Amaral_QScheduler]] — zeroth-order on-device training with an adaptive number of gradient samples on an INT8 NPU without backward-pass primitives (STM32N6 Neural-ART).
+
+[[2026_Rehan_FORGE]] — forward-only test-time adaptation of batch-norm-folded integer vision models on a microcontroller by re-centering channel statistics, with measured adaptation energy on an ESP32-S3.
+
+[[2026_Guedes_Hypnos]] — dual-phase continual learning: gradient-free prototype updates on a RISC-V microcontroller, deferred gradient consolidation on a charger-side device.
+
+[[2026_Fan_ReCIMHD]] — fabricated 40 nm on-device learning accelerator using hyperdimensional computing on a hybrid digital/ReRAM compute-in-memory macro.
+
 ## Open problems
 
-How to make on-device learning robust to non-stationary, continuously drifting data without unbounded memory growth — the intersection with [[Continual_Learning]]. How to extend memory-budgeted training beyond vision transfer learning to other modalities (audio, time series, biosignals). How to combine on-device training with federated aggregation ([[Federated_Learning]]) without compounding memory and communication costs.
+How to make on-device learning robust to non-stationary, continuously drifting data without unbounded memory growth — the intersection with [[Continual_Learning]]. How to extend memory-budgeted training beyond vision transfer learning to other modalities (audio, time series, biosignals). How to combine on-device training with federated aggregation ([[Federated_Learning]]) without compounding memory and communication costs. When the deployed accelerator executes only integer forward passes, which of the gradient-free options (zeroth-order weight updates, statistics re-centering, prototype updates, deferred consolidation) gives the best accuracy per joule, and how far zeroth-order training can go beyond the last layer before its sample cost explodes, has not been compared on common hardware with measured energy.
 
 ## Research ideas
+
+A measured, same-board comparison of integer back-propagation, zeroth-order training on an NPU and forward-only adaptation (for example on an STM32N6, which has both a Cortex-M55 and the Neural-ART NPU), reporting accuracy, energy and latency per adaptation step.
 
 A sparse-update training scheme specialized for streaming sensor data (audio, inertial-measurement-unit, biosignals) rather than vision transfer learning. Combining importance-aware weight protection, as in EWC-style continual learning, with a fixed training memory budget, so devices can keep adapting over months without forgetting or running out of memory.
 
 ## Possible thesis topics
 
+Extending zeroth-order on-device training on an MCU-class NPU from the last layer to deeper layers, measuring energy per update with a power profiler and comparing against forward-only statistics adaptation (Master's/PhD).
+
 Implementing and benchmarking on-device training for a non-vision EdgeAI task — for example keyword-spotting personalization, or Human Activity Recognition model adaptation to a new user — on real Cortex-M hardware, measuring memory, energy, and accuracy trade-offs against a cloud-trained baseline.
 
 ## Links
 
-[[Continual_Learning]], [[Federated_Learning]], [[Quantization]], [[Cortex-M]]
+[[Continual_Learning]], [[Federated_Learning]], [[Quantization]], [[Cortex-M]], [[NPU]], [[RISC-V]], [[In-Memory_Computing]]

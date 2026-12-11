@@ -4,7 +4,9 @@
 
 **PDF:** [arXiv PDF](https://arxiv.org/pdf/2609.00701)
 
-**Linked concepts:** [[NPU]], [[Quantization]] — no clean match in the Hardware branch (Cortex-M/A, RISC-V, DSP, FPGA, NPU); this is an in-memory-computing/emerging-NVM architecture, tracked as a taxonomy gap (see the "Known gaps" section of `00_Taxonomy/taxonomy.md` and `00_Config/consolidation_candidates.yaml`).
+**Verification note:** Full text checked against the arXiv PDF on 2026-12-11: the design is evaluated by HSPICE circuit simulation using a 14 nm FinFET technology model, with Monte Carlo runs (±3σ Gaussian, 10% variation on FinFET parameters) and noise injection up to 30%. No fabricated chip is reported; results are simulation-level.
+
+**Linked concepts:** [[In-Memory_Computing]], [[NPU]], [[Quantization]]
 
 ## Abstract summary
 
@@ -24,7 +26,7 @@ A fault-tolerant, MTJ-based in-memory arithmetic architecture integrating stocha
 
 ## Experimental methodology
 
-Not confirmed at abstract level (device-level simulation vs. fabricated silicon, specific benchmarks, and comparison baselines all require full-PDF verification). This record is built from the abstract and secondary summaries; flagged for a full-PDF verification pass before citing quantitative results in a survey.
+The evaluation is circuit-level simulation (HSPICE, 14 nm FinFET technology model, Monte Carlo variation and injected noise), not measured silicon. Specific benchmark tables and comparison baselines were not re-extracted in the full-text check; quantitative results beyond the simulation setup should be re-read from the PDF before being cited in a survey.
 
 ## Results
 
