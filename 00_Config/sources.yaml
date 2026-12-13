@@ -19,7 +19,7 @@ digital_libraries:
     access: open
     status: active
     notes: "Primary source for preprints; check daily/weekly listings on relevant categories. Note (2026-10-05): the export.arxiv.org API returns HTTP 403 from the sandbox shell and web_fetch of arxiv.org/search returns an empty page; the arXiv advanced-search page driven through Claude in Chrome (date-range + abstract-field terms, 200 results/page) works well and is the practical unattended-safe query path when Chrome is connected. Category listing pages (arxiv.org/list/<cat>/new and /recent) do work via web_fetch and are the fallback when Chrome is not available."
-    last_checked: 2026-12-06
+    last_checked: 2026-12-13
 
   - name: IEEE Xplore
     url: https://ieeexplore.ieee.org
@@ -40,7 +40,7 @@ digital_libraries:
     access: open
     access_notes: "Fully open access — confirmed 2026-09-02 that `web_fetch` retrieves full article text directly, no login or Chrome needed, same as arXiv. Relevant journals for this Observatory: Sensors, Electronics, Information, Applied Sciences, Future Internet. Use WebSearch with `site:mdpi.com <query>` for discovery, then `web_fetch` the resulting article URL directly for full text (works even for 02_Papers/-grade deep analysis, not just title/abstract-level digest entries)."
     status: active
-    last_checked: 2026-12-01
+    last_checked: 2026-12-13
 
   - name: Elsevier (ScienceDirect)
     url: https://www.sciencedirect.com
@@ -93,7 +93,7 @@ digital_libraries:
       solves the "must be interactive" limitation above for topic-based
       coverage; extend the query list as the taxonomy grows.
     status: active
-    last_checked: 2026-12-06
+    last_checked: 2026-12-13
 
 conferences:
   # Checking method (added 2026-09-03): entries below previously had no actual

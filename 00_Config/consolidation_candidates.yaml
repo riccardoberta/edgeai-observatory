@@ -223,11 +223,45 @@ candidates:
     status: watching
 
     first_seen: 2026-12-01
-    last_seen: 2026-12-06
+    last_seen: 2026-12-13
 
     possible_existing_concept: null
 
     evidence:
+      - source: 03_Digests/Weekly/2026-12-13_weekly_digest.md
+        papers:
+          - "MicroHAR: Kernel-Aware Design for Efficient Human Activity Recognition on Resource-Constrained Microcontrollers"
+          - "A Cross-Stack Evaluation of Embedded Neural Network Inference on Three Cortex-M Platforms: Quantization and Runtime Effects"
+          - "RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs"
+          - "When FLOP-based Latency Rankings Reverse Across Accelerator Generations"
+        note: >
+          First MCU-tier head-to-head of MAC-based prediction against a
+          replacement cost model (MicroHAR; Burzer, King, Riedel, Beigl,
+          Roddiger; arXiv:2612.11125; preprint, abstract level): on the
+          Cortex-M33 of an nRF5340, a cost model of int8 CMSIS-NN
+          kernels predicts latency of unseen models with 4.5% median
+          error against 46% for MACs, and a HAR network designed with it
+          is 6.26x faster than the most accurate baseline at equal
+          macro-F1; code, firmware and measurements released. Important
+          limit: the abstract describes a kernel- and shape-dependent
+          cost model and does not say that memory access drives the
+          per-kernel differences, so the action_hint bar is met only if
+          the full text shows that. Peer-reviewed MCU support from an
+          unrelated group (Ishimwe et al., University of Parma; MDPI
+          Electronics 15(24), 5812; full text read): on Cortex-M4/M7/M33
+          boards INT8 does not consistently reduce latency and clock
+          frequency does not predict it; runtime and kernels decide (one
+          tiny dense model, one run per configuration, no operator-level
+          profiling). Explicitly memory-hierarchy arguments at other
+          tiers, abstract level: RegLUT (Tran, Do; arXiv:2612.08817)
+          shows lookup-table ternary kernels are limited by partial sums
+          spilling out of L1, not by table reads; a 4-page roofline note
+          (Kumar et al.; arXiv:2612.08656) shows a FLOP-based latency
+          ranking reversing between two TPU generations as predicted by
+          bytes of traffic (datacenter, context only). Status kept at
+          watching pending a full read of MicroHAR; the reviewer may
+          also consider reframing the candidate as "kernel-level cost
+          models, not MACs" with memory traffic as one mechanism.
       - source: 03_Digests/Consolidation/2026-12-11_kb_consolidation.md
         note: >
           Reviewed 2026-12-11 and kept at watching. The IISWC 2026
